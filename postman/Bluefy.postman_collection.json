@@ -1,0 +1,47 @@
+{
+  "info": {"name":"Bluefy API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://127.0.0.1:8000/api"},{"key":"token","value":""},{"key":"playlistId","value":"1"},{"key":"songId","value":"1"}],
+  "auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},
+  "item":[
+    {"name":"Auth","item":[
+      {"name":"Register","event":[{"listen":"test","script":{"type":"text/javascript","exec":["const body = pm.response.json();","if (body.token) pm.collectionVariables.set('token', body.token);"]}}],"request":{"method":"POST","url":"{{baseUrl}}/register","body":{"mode":"raw","raw":"{\"name\":\"Ana Blue\",\"email\":\"ana@example.com\",\"password\":\"bluefy123\",\"password_confirmation\":\"bluefy123\"}"}}},
+      {"name":"Login demo","event":[{"listen":"test","script":{"type":"text/javascript","exec":["const body = pm.response.json();","if (body.token) pm.collectionVariables.set('token', body.token);"]}}],"request":{"method":"POST","url":"{{baseUrl}}/login","body":{"mode":"raw","raw":"{\"email\":\"demo@bluefy.local\",\"password\":\"password\"}"}}},
+      {"name":"Current user","request":{"method":"GET","url":"{{baseUrl}}/user"}},
+      {"name":"Logout","request":{"method":"POST","url":"{{baseUrl}}/logout"}}
+    ]},
+    {"name":"Artists","item":[
+      {"name":"List/search/page","request":{"method":"GET","url":"{{baseUrl}}/artists?search=blue&page=1"}},
+      {"name":"Create","request":{"method":"POST","url":"{{baseUrl}}/artists","body":{"mode":"raw","raw":"{\"name\":\"Artist example\",\"bio\":\"Biography\"}"}}},
+      {"name":"Show","request":{"method":"GET","url":"{{baseUrl}}/artists/1"}},
+      {"name":"Update","request":{"method":"PATCH","url":"{{baseUrl}}/artists/1","body":{"mode":"raw","raw":"{\"name\":\"Updated artist\"}"}}},
+      {"name":"Delete","request":{"method":"DELETE","url":"{{baseUrl}}/artists/1"}}
+    ]},
+    {"name":"Albums","item":[
+      {"name":"List/search/page","request":{"method":"GET","url":"{{baseUrl}}/albums?search=blue&page=1"}},
+      {"name":"Create","request":{"method":"POST","url":"{{baseUrl}}/albums","body":{"mode":"raw","raw":"{\"artist_id\":1,\"title\":\"Album example\"}"}}},
+      {"name":"Show","request":{"method":"GET","url":"{{baseUrl}}/albums/1"}},
+      {"name":"Update","request":{"method":"PATCH","url":"{{baseUrl}}/albums/1","body":{"mode":"raw","raw":"{\"artist_id\":1,\"title\":\"Updated album\"}"}}},
+      {"name":"Upload cover multipart (cover)","request":{"method":"POST","url":"{{baseUrl}}/albums/1/cover","body":{"mode":"formdata","formdata":[{"key":"cover","type":"file","src":""}]}}},
+      {"name":"Delete","request":{"method":"DELETE","url":"{{baseUrl}}/albums/1"}}
+    ]},
+    {"name":"Songs","item":[
+      {"name":"Search/page","request":{"method":"GET","url":"{{baseUrl}}/songs?search=blue&page=1"}},
+      {"name":"Create","request":{"method":"POST","url":"{{baseUrl}}/songs","body":{"mode":"raw","raw":"{\"artist_id\":1,\"album_id\":1,\"title\":\"Example track\",\"duration\":210,\"preview_url\":\"https://cdn.example/preview.mp3\"}"}}},
+      {"name":"Show","request":{"method":"GET","url":"{{baseUrl}}/songs/1"}},
+      {"name":"Update","request":{"method":"PATCH","url":"{{baseUrl}}/songs/1","body":{"mode":"raw","raw":"{\"title\":\"Updated track\",\"duration\":180}"}}},
+      {"name":"Upload own MP3 multipart (method PATCH)","request":{"method":"POST","url":"{{baseUrl}}/songs/1","body":{"mode":"formdata","formdata":[{"key":"_method","value":"PATCH","type":"text"},{"key":"title","value":"Owned track","type":"text"},{"key":"duration","value":"210","type":"text"},{"key":"audio","type":"file","src":""}]}}},
+      {"name":"Delete","request":{"method":"DELETE","url":"{{baseUrl}}/songs/1"}}
+    ]},
+    {"name":"Playlists","item":[
+      {"name":"List mine/search/page","request":{"method":"GET","url":"{{baseUrl}}/playlists?search=blue&page=1"}},
+      {"name":"Create","request":{"method":"POST","url":"{{baseUrl}}/playlists","body":{"mode":"raw","raw":"{\"name\":\"Favorites\",\"description\":\"My discoveries\"}"}}},
+      {"name":"Show","request":{"method":"GET","url":"{{baseUrl}}/playlists/{{playlistId}}"}},
+      {"name":"Update","request":{"method":"PATCH","url":"{{baseUrl}}/playlists/{{playlistId}}","body":{"mode":"raw","raw":"{\"name\":\"Updated favorites\",\"description\":\"Description\"}"}}},
+      {"name":"Add Deezer track","request":{"method":"POST","url":"{{baseUrl}}/playlists/{{playlistId}}/songs","body":{"mode":"raw","raw":"{\"deezer_id\":123456,\"title\":\"Example track\",\"duration\":210,\"preview\":\"https://cdns-preview.example/preview.mp3\",\"artist\":{\"id\":789,\"name\":\"Example artist\"},\"album\":{\"id\":456,\"title\":\"Example album\",\"cover\":\"https://cdn.example/cover.jpg\"}}"}}},
+      {"name":"List playlist tracks","request":{"method":"GET","url":"{{baseUrl}}/playlists/{{playlistId}}/songs"}},
+      {"name":"Remove track","request":{"method":"DELETE","url":"{{baseUrl}}/playlists/{{playlistId}}/songs/{{songId}}"}},
+      {"name":"Upload playlist image multipart (image)","request":{"method":"POST","url":"{{baseUrl}}/playlists/{{playlistId}}","body":{"mode":"formdata","formdata":[{"key":"name","value":"Favorites","type":"text"},{"key":"image","type":"file","src":""}]}}},
+      {"name":"Delete playlist","request":{"method":"DELETE","url":"{{baseUrl}}/playlists/{{playlistId}}"}}
+    ]}
+  ]
+}
