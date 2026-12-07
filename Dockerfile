@@ -2,7 +2,8 @@
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions intl pdo_mysql zip
+    && install-php-extensions intl pdo_mysql zip \
+    && setcap -r /usr/local/bin/frankenphp
 
 WORKDIR /app
 
@@ -44,5 +45,7 @@ ENV PORT=10000 \
     QUEUE_CONNECTION=sync
 
 EXPOSE 10000
+
+USER www-data
 
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
