@@ -1,7 +1,8 @@
+
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions intl pdo_pgsql zip
+    && install-php-extensions intl pdo_mysql zip
 
 WORKDIR /app
 
@@ -31,9 +32,10 @@ FROM base AS runtime
 
 COPY --from=dependencies --chown=www-data:www-data /app /app
 COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
+
 RUN chown -R www-data:www-data /config/caddy /data/caddy
 
-ENV PORT=80 \
+ENV PORT=10000 \
     APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
@@ -41,8 +43,6 @@ ENV PORT=80 \
     SESSION_DRIVER=array \
     QUEUE_CONNECTION=sync
 
-EXPOSE 80
-
-USER www-data
+EXPOSE 10000
 
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
